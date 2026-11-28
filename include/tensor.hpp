@@ -69,6 +69,8 @@ public:
 
     void zero_grad(); // Utility to reset gradients to zero
 
+    void free_graph(); // Utility to free the computation graph (parents and backward functions)
+
     // --- Utilities ---
     void print() const;
 };

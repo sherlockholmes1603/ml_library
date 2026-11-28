@@ -1,5 +1,5 @@
-#ifndef GRAPH_HPP
-#define GRAPH_HPP
+#ifndef OPTIMIZER_HPP
+#define OPTIMIZER_HPP
 
 #include "tensor.hpp"
 #include <vector>

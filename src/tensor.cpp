@@ -411,3 +411,27 @@ Tensor *Tensor::mae_loss(Tensor *target)
     };
     return out;
 }
+
+void Tensor::free_graph()
+{
+    std::vector<Tensor *> topo;
+    std::set<Tensor *> visited;
+
+    std::function<void(Tensor *)> dfs = [&](Tensor *node)
+    {
+        if (!visited.insert(node).second)
+            return;
+        for (Tensor *parents : node->parents)
+        {
+            dfs(parents);
+        }
+        topo.push_back(node);
+    };
+
+    dfs(this);
+
+    for (Tensor *n : topo)
+    {
+        delete n;
+    }
+}

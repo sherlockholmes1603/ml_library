@@ -20,7 +20,11 @@ add_executable(
     test_optimizer.cpp
     test_linear_regression.cpp
     test_logistic_regression.cpp
+    test_ann.cpp
 )
+
+# Location of the auto-downloaded iris dataset (see top-level CMakeLists.txt)
+target_compile_definitions(ml_lib_tests PRIVATE ANN_DATA_PATH="${ANN_DATA_FILE}")
 
 # Link to libraries and GTest
 target_link_libraries(

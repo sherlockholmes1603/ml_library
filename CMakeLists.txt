@@ -20,8 +20,33 @@ set(SOURCES
     src/optimizer.cpp
     src/linear_regression.cpp
     src/logistic_regression.cpp
-    # Add new .cpp files here as you create them 
+    src/ANN.cpp
+    # Add new .cpp files here as you create them
 )
+
+# --- Test datasets (kept out of git, downloaded at configure time) ---
+# If the download fails (e.g. offline), tests that need the data skip
+# themselves instead of failing the build.
+set(ANN_DATA_DIR ${CMAKE_CURRENT_SOURCE_DIR}/data)
+set(ANN_DATA_FILE ${ANN_DATA_DIR}/iris.data)
+
+if(NOT EXISTS ${ANN_DATA_FILE})
+    file(DOWNLOAD
+        https://archive.ics.uci.edu/ml/machine-learning-databases/iris/iris.data
+        ${ANN_DATA_FILE}
+        TIMEOUT 60
+        STATUS IRIS_DL
+    )
+    list(GET IRIS_DL 0 IRIS_DL_CODE)
+    if(NOT IRIS_DL_CODE EQUAL 0)
+        list(GET IRIS_DL 1 IRIS_DL_MSG)
+        message(WARNING "Could not download iris dataset: ${IRIS_DL_MSG}")
+        file(REMOVE ${ANN_DATA_FILE})
+    endif()
+else()
+    message(STATUS "Iris dataset found at ${ANN_DATA_FILE} — skipping download")
+endif()
+
 
 add_library(ml_lib ${SOURCES})
 target_include_directories(ml_lib PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
