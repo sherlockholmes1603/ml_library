@@ -73,6 +73,20 @@ The tests then assert real training behavior on the data: loss decreases over
 epochs, held-out accuracy above threshold, probabilities well-formed, and no
 tensor leaks across the training loop.
 
+## Roadmap
+
+- [ ] **CNN** — convolution layers, pooling, and a `Conv` module fitting the existing
+      `Module`/`Tensor` autograd graph.
+- [ ] **PyTorch tests** — port the GTest training scenarios to Python (PyTorch as the
+      reference implementation) and compare losses/gradients numerically.
+- [ ] **CUDA programming** — port the compute kernels of all four ML models to GPU:
+      - [ ] Linear Regression
+      - [ ] Logistic Regression
+      - [ ] ANN (MLP)
+      - [ ] CNN
+      Start with the natural candidates in `src/tensor.cpp` (element-wise ops) and
+      `Tensor::operator*` (matmul), then `linear.cpp`'s fused forward/backward.
+
 ## License
 
 GPL-3.0-or-later (full text in [LICENSE](LICENSE)).
